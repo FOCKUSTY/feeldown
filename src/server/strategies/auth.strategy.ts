@@ -1,6 +1,6 @@
 import type { VerifyCallback } from 'passport-oauth2';
 import type { Profile } from 'passport';
-import type { Provider } from '../types';
+import type { ExpressUser, Provider } from '../types';
 
 import passport from 'passport';
 import { prisma } from '../prisma';
@@ -37,6 +37,55 @@ passport.deserializeUser(async (id, done) => {
   return done(null, null);
 });
 
+export const isUserAdmin = (user: ExpressUser) => {
+  if (user.auth.provider !== env.ADMIN_PROVIDER) {
+    return false;
+  }
+
+  if (user.auth.providerId !== env.ADMIN_PROVIDER_ID) {
+    return false;
+  }
+
+  if (user.auth.email !== env.ADMIN_EMAIL) {
+    return false;
+  }
+
+  if (user.user.username !== env.ADMIN_USERNAME) {
+    return false;
+  }
+
+  return true;
+};
+
+const isAdmin = (profile: Profile) => {
+  if (profile.provider !== env.ADMIN_PROVIDER) {
+    return false;
+  }
+
+  if (profile.id !== env.ADMIN_PROVIDER_ID) {
+    return false;
+  }
+
+  if (profile.username) {
+    if (profile.username !== env.ADMIN_USERNAME) {
+      return false;
+    }
+  }
+
+  if (!profile.emails) {
+    return false;
+  }
+
+  const hasAdminEmail = profile.emails.some(
+    (email) => email.value === env.ADMIN_EMAIL,
+  );
+  if (!hasAdminEmail) {
+    return false;
+  }
+
+  return true;
+};
+
 export const verify = async (
   accessToken: string,
   refreshToken: string,
@@ -60,6 +109,7 @@ export const verify = async (
     }
     return done(null, { auth: existedAuth, user });
   }
+
   const authId = uuid();
   const userId = uuid();
   const token = sign(
@@ -73,6 +123,8 @@ export const verify = async (
       expiresIn: env.TOKEN_EXPIRATION,
     },
   );
+
+  const admin = isAdmin(profile);
   const [user, auth] = await prisma.$transaction([
     prisma.user.create({
       data: {
@@ -80,6 +132,8 @@ export const verify = async (
         description: '',
         username: uuid(),
         name: profile.username || profile.displayName,
+        isAdmin: admin,
+        canPost: admin,
       },
     }),
     prisma.auth.create({
@@ -95,6 +149,7 @@ export const verify = async (
       },
     }),
   ]);
+
   return done(null, { user, auth });
 };
 

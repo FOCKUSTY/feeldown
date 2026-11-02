@@ -37,6 +37,10 @@ export const tokenMiddleware = async (
     return next();
   }
 
+  if (auth.token !== authorization) {
+    return next();
+  }
+
   request.user = {
     user,
     auth,

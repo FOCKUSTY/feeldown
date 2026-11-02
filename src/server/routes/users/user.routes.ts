@@ -1,7 +1,7 @@
 import { prisma } from '@/server/prisma';
 import { ExpressUser } from '@/server/types';
 import { HttpStatusCode } from '@angular/common/http';
-import { response, Router } from 'express';
+import { Router } from 'express';
 import { body, validationResult } from 'express-validator';
 
 export const router: Router = Router();
