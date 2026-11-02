@@ -33,19 +33,13 @@ export class New {
 
   public constructor() {}
 
-  public ngAfterInit(): void {
-    const token = this.authService.getToken();
-    if (!token) {
-      this.router.navigate(['/']);
-    }
-
+  public ngOnInit(): void {
     this.userService
       .getMe()
       .pipe(catchError(() => of(null)))
       .subscribe({
         next: (user) => {
           if (!user) {
-            this._error.set('Пользователь не найден');
             return;
           }
 
@@ -58,6 +52,13 @@ export class New {
           this._error.set(error.message || 'Не удалось загрузить профиль');
         },
       });
+  }
+
+  public ngAfterInit(): void {
+    const token = this.authService.getToken();
+    if (!token) {
+      this.router.navigate(['/']);
+    }
   }
 
   public onSubmit(): void {
