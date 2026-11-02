@@ -1,7 +1,7 @@
 import type { Data, ClientPost, Post } from '@/server/types';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { HttpBaseService } from './http-base.service';
 
 import { compressToBase64 } from 'lz-string';

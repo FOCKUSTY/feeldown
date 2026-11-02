@@ -46,3 +46,4 @@ Thumbs.db
 /src/server/prisma/generated/
 
 .env
+.env.*

@@ -18,32 +18,7 @@
       </h1>
       <p class="text-(--fd-text-muted)">@{{ user.username }}</p>
 
-      @if (!isMe && currentUserId) {
-      <div class="mt-6 flex flex-wrap gap-3">
-        @if (friendshipStatus === 'none') {
-        <fd-button (clicked)="sendFriendRequest.emit()">
-          ➕ Добавить в друзья
-        </fd-button>
-        } @if (friendshipStatus === 'pending_sent') {
-        <span
-          class="inline-flex items-center px-4 py-2 rounded-(--fd-radius) bg-(--fd-bg-input) text-(--fd-text-secondary) text-sm"
-        >
-          ⏳ Запрос отправлен
-        </span>
-        } @if (friendshipStatus === 'pending_received') {
-        <fd-button (clicked)="acceptFriendRequest.emit()">
-          ✅ Принять
-        </fd-button>
-        <fd-button (clicked)="rejectFriendRequest.emit()">
-          ❌ Отклонить
-        </fd-button>
-        } @if (friendshipStatus === 'friends') {
-        <fd-button (clicked)="removeFriend.emit()">
-          🚫 Удалить из друзей
-        </fd-button>
-        }
-      </div>
-      } @if (user.description) {
+      @if (user.description) {
       <article
         class="prose prose-invert max-w-none overflow-y-auto h-full mt-4"
       >
