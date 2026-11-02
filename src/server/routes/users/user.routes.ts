@@ -56,7 +56,7 @@ router.get('/:slug/posts', async (request, response) => {
 
     const user = request.user as ExpressUser | undefined;
     if (!user) {
-      response.sendStatus(500);
+      response.sendStatus(HttpStatusCode.Unauthorized);
       return false;
     }
 

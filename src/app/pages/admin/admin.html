@@ -1,0 +1,84 @@
+<div class="max-w-2xl mx-auto mt-6 md:mt-12 px-4">
+  <h1 class="text-2xl md:text-3xl font-bold text-(--fd-text-primary)">
+    Админ-панель
+  </h1>
+  <p class="text-(--fd-text-muted) mt-1">Управление правами публикации</p>
+
+  <hr class="my-6 border-(--fd-border)" />
+
+  @if (_loading()) {
+  <div class="text-center text-(--fd-text-muted)">Загрузка...</div>
+  } @else { @let rights = _rights(); @let error = _error(); @if
+  (!rights?.isAdmin) {
+  <div
+    class="p-4 rounded-(--fd-radius) bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 border border-red-300 dark:border-red-800"
+  >
+    {{ error || 'У вас нет прав администратора' }}
+  </div>
+  <div class="mt-4">
+    <fd-button (clicked)="goBack()">← Назад</fd-button>
+  </div>
+  } @else { @if (error) {
+  <div
+    class="mb-4 p-3 rounded-(--fd-radius) bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 border border-red-300 dark:border-red-800"
+  >
+    {{ error }}
+  </div>
+  } @let success = _success(); @if (success) {
+  <div
+    class="mb-4 p-3 rounded-(--fd-radius) bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border border-green-300 dark:border-green-800"
+  >
+    {{ success }}
+  </div>
+  }
+
+  <form (ngSubmit)="onSubmit()" class="space-y-5">
+    <div>
+      <label
+        for="username"
+        class="block text-sm font-medium text-(--fd-text-secondary)"
+        >Имя пользователя</label
+      >
+      <input
+        id="username"
+        type="text"
+        [(ngModel)]="username"
+        name="username"
+        required
+        placeholder="username (без @)"
+        class="mt-1 w-full px-4 py-2 rounded-(--fd-radius) border border-(--fd-border) bg-(--fd-bg-input) text-(--fd-text-primary) focus:outline-none focus:ring-2 focus:ring-(--fd-primary) focus:border-transparent transition"
+      />
+    </div>
+
+    <div class="flex items-center gap-3">
+      <input
+        id="canPost"
+        type="checkbox"
+        [(ngModel)]="canPost"
+        name="canPost"
+        class="w-4 h-4 accent-(--fd-primary)"
+      />
+      <label
+        for="canPost"
+        class="text-sm font-medium text-(--fd-text-secondary)"
+      >
+        Может публиковать посты
+      </label>
+    </div>
+
+    <div class="flex items-center gap-4">
+      @let submitting = _submitting();
+      <fd-button type="submit" [disabled]="submitting">
+        {{ submitting ? 'Сохранение...' : 'Применить' }}
+      </fd-button>
+      <button
+        type="button"
+        (click)="goBack()"
+        class="cursor-pointer text-(--fd-text-muted) hover:text-(--fd-text-secondary) transition"
+      >
+        Отмена
+      </button>
+    </div>
+  </form>
+  } }
+</div>

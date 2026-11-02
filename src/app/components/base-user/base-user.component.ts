@@ -3,13 +3,21 @@ import type { User, Post } from '@/server/types';
 import { Component, Input, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { FdButton } from '@/app/components';
+import { FdButton, Admin } from '@/app/components';
 import { MarkdownComponent } from 'ngx-markdown';
+import { Pencil } from '../';
 
 @Component({
   selector: 'base-user',
   standalone: true,
-  imports: [CommonModule, RouterLink, FdButton, MarkdownComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    FdButton,
+    MarkdownComponent,
+    Pencil,
+    Admin,
+  ],
   templateUrl: './base-user.html',
 })
 export class BaseUserComponent {

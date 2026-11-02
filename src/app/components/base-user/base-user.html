@@ -14,7 +14,13 @@
   <div class="mb-8 flex items-start justify-between">
     <div class="flex-1">
       <h1 class="text-2xl md:text-3xl font-bold text-(--fd-text-primary)">
-        {{ user.name }}
+        <span class="flex items-center gap-2">
+          {{ user.name }} @if (user.isAdmin) {
+          <base-admin />
+          } @if (user.canPost) {
+          <base-pencil />
+          }
+        </span>
       </h1>
       <p class="text-(--fd-text-muted)">@{{ user.username }}</p>
 

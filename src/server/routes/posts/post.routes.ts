@@ -18,6 +18,13 @@ router.post(
       return;
     }
 
+    if (!user.user.canPost) {
+      response.status(HttpStatusCode.Forbidden).json({
+        text: "You can't publish posts",
+      });
+      return;
+    }
+
     const errors = validationResult(request);
     if (!errors.isEmpty()) {
       response.status(400).json({ errors: errors.array() });

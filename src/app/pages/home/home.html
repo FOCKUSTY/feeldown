@@ -25,6 +25,9 @@
         ✍️ Написать пост
       </fd-button>
       <fd-button (clicked)="navigateTo('/profile')"> 👤 Мой профиль </fd-button>
+      @if (user.isAdmin) {
+      <fd-button (clicked)="navigateTo('/admin')"> ⚙️ Админ-панель </fd-button>
+      }
     </div>
   </div>
   } @else {
