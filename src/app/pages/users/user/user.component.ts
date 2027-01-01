@@ -15,7 +15,7 @@ import type { User, Post } from '@/server/types';
 export class Home implements OnInit, OnDestroy {
   private readonly _route = inject(ActivatedRoute);
   private readonly _router = inject(Router);
-  private readonly _userService = inject(UserService);
+  private readonly _user_service = inject(UserService);
 
   protected _user = signal<User | null>(null);
   protected _posts = signal<Post[]>([]);
@@ -40,18 +40,32 @@ export class Home implements OnInit, OnDestroy {
             this._loading.set(true);
 
             return forkJoin({
-              user: this._userService
+              user: this._user_service
                 .getUser(slug)
                 .pipe(catchError(() => of(null))),
-              posts: this._userService
+              posts: this._user_service
                 .getUserPosts(slug)
                 .pipe(catchError(() => of([]))),
-              me: this._userService.getMe().pipe(catchError(() => of(null))),
+              me: this._user_service.getMe().pipe(catchError(() => of(null))),
             });
           }),
         )
         .subscribe({
-          next: () => {
+          next: (value) => {
+            if (!value) {
+              this._error.set('Пользователь не найден');
+              this._loading.set(false);
+              return;
+            }
+
+            this._user.set(value.user);
+            this._posts.set(value.posts);
+            this._current_user_id.set(value.me?.id ?? null);
+
+            if (value.me && value.user) {
+              this._is_me.set(value.user.id === value.me.id);
+            }
+
             this._loading.set(false);
           },
           error: (err) => {

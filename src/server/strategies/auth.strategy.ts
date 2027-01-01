@@ -104,10 +104,36 @@ export const verify = async (
         id: existedAuth.userId,
       },
     });
+
     if (!user) {
       throw new Error('user not found');
     }
-    return done(null, { auth: existedAuth, user });
+
+    const token = sign(
+      {
+        authId: existedAuth.id,
+        userId: user.id,
+        accessToken,
+      },
+      env.HASH_KEY,
+      {
+        expiresIn: env.TOKEN_EXPIRATION,
+      },
+    );
+
+    const auth = await prisma.auth.update({
+      where: {
+        id: existedAuth.id,
+      },
+      data: {
+        email: profile.emails?.[0].value,
+        token,
+        accessToken,
+        refreshToken,
+      },
+    });
+
+    return done(null, { auth, user });
   }
 
   const authId = uuid();

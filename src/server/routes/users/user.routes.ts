@@ -44,7 +44,8 @@ router.get('/:slug', async (request, response) => {
   }
 
   const user = await getUser(slug);
-  response.json({ data: user || null });
+  response.json({ data: user });
+  return;
 });
 
 router.get('/:slug/posts', async (request, response) => {
